@@ -59,6 +59,17 @@ Speech-to-text packs: `stt-whisper-turbo` (574 MB), `stt-whisper-small` (190 MB)
 
 Each pack carries its license and a link to the upstream model card.
 
+## Streaming dictation
+
+`stream/vosk_server.py` serves WebSocket dictation on port 49378: Vosk emits partial text while you speak, and on `{"type":"stop"}` the buffered PCM goes to the worker for a Whisper final pass.
+
+```bash
+python3 -m venv venv && venv/bin/pip install vosk websockets
+STREAM_PORT=49378 VOICE_WORKER_URL=http://127.0.0.1:49376 venv/bin/python stream/vosk_server.py
+```
+
+Protocol: 16 kHz mono PCM16 binary frames in, JSON `partial`/`final`/`error` out. Models live under `VOSK_MODEL_ES` (default `~/voice-tools/vosk-models/vosk-model-small-es-0.42`).
+
 ## Backends
 
 - `echo`: development backend, returns a test transcript and a silent WAV. Used by the tests.
