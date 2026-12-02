@@ -1,7 +1,7 @@
 import { rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { pickSttPack, pickVoicePack } from "./catalog"
+import { pickVoicePack } from "./catalog"
 import type { Catalog } from "./types"
 import { silentWav } from "./wav"
 
@@ -33,7 +33,17 @@ export async function transcribe(
   const bin = options.whisperBin ?? Bun.which("whisper-cli") ?? Bun.which("main")
   if (!bin) return `transcripción de prueba (${input.audio.byteLength} bytes)`
 
-  const pack = pickSttPack(options.catalog)
+  // Prefer the largest installed model, so a stray whisper-base does not shadow an installed turbo.
+  const packs = options.catalog.packs.filter((item) => item.kind === "stt")
+  let pack = undefined
+  for (const candidate of packs) {
+    const file = join(options.dataDir, "packs", candidate.id, candidate.files[0].url.split("/").pop()!)
+    if (await Bun.file(file).exists()) {
+      pack = candidate
+      break
+    }
+  }
+  pack ??= packs[0]
   if (!pack) throw new Error("no speech-to-text pack in the catalog")
   const model = join(options.dataDir, "packs", pack.id, pack.files[0].url.split("/").pop()!)
   if (!(await Bun.file(model).exists())) throw new Error(`speech model not installed: ${pack.id}`)
