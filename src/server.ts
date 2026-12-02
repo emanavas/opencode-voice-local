@@ -54,6 +54,8 @@ export function createServer(options: ServerOptions) {
           {
             ok: true,
             backend: resolveBackend(backendOptions()),
+            stt: (options.whisperBin ?? Bun.which("whisper-cli") ?? Bun.which("main")) ? "whisper" : "echo",
+            tts: (options.piperBin ?? Bun.which("piper")) ? "piper" : "echo",
             installed: (await installedPacks(options.dataDir)).length,
             total: options.catalog.packs.length,
           },

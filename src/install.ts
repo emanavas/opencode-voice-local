@@ -74,8 +74,7 @@ export async function isInstalled(dataDir: string, id: string) {
 
 export async function installedPacks(dataDir: string) {
   const root = join(dataDir, "packs")
-  if (!(await Bun.file(root).exists())) return []
-  const entries = await readdir(root, { withFileTypes: true })
+  const entries = await readdir(root, { withFileTypes: true }).catch(() => [])
   const ids = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name)
   const result: string[] = []
   for (const id of ids) if (await isInstalled(dataDir, id)) result.push(id)

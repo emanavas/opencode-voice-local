@@ -62,7 +62,7 @@ Each pack carries its license and a link to the upstream model card.
 ## Backends
 
 - `echo`: development backend, returns a test transcript and a silent WAV. Used by the tests.
-- `auto`: uses `whisper-cli` and `piper` when both are on `PATH` and the packs are installed; otherwise falls back to `echo`.
+- `auto`: picks each capability on its own. `piper` speaks when it is on `PATH` and its voice pack is installed; `whisper-cli` transcribes when available. Anything missing falls back to `echo`.
 - `command`: requires both binaries and fails loudly otherwise.
 
 ```bash

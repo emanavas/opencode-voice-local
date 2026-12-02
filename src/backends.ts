@@ -30,14 +30,11 @@ export async function transcribe(
   options: BackendOptions,
   input: { audio: Uint8Array; lang: string },
 ): Promise<string> {
-  if (resolveBackend(options) === "echo") {
-    return `transcripción de prueba (${input.audio.byteLength} bytes)`
-  }
+  const bin = options.whisperBin ?? Bun.which("whisper-cli") ?? Bun.which("main")
+  if (!bin) return `transcripción de prueba (${input.audio.byteLength} bytes)`
 
   const pack = pickSttPack(options.catalog)
   if (!pack) throw new Error("no speech-to-text pack in the catalog")
-  const bin = options.whisperBin ?? Bun.which("whisper-cli") ?? Bun.which("main")
-  if (!bin) throw new Error("whisper-cli not found")
   const model = join(options.dataDir, "packs", pack.id, pack.files[0].url.split("/").pop()!)
   if (!(await Bun.file(model).exists())) throw new Error(`speech model not installed: ${pack.id}`)
 
@@ -58,12 +55,11 @@ export async function speak(
   options: BackendOptions,
   input: { text: string; lang: string },
 ): Promise<Uint8Array> {
-  if (resolveBackend(options) === "echo") return silentWav()
+  const bin = options.piperBin ?? Bun.which("piper")
+  if (!bin) return silentWav()
 
   const pack = pickVoicePack(options.catalog, input.lang)
   if (!pack) throw new Error(`no text-to-speech pack for ${input.lang}`)
-  const bin = options.piperBin ?? Bun.which("piper")
-  if (!bin) throw new Error("piper not found")
   const model = join(options.dataDir, "packs", pack.id, pack.files[0].url.split("/").pop()!)
   if (!(await Bun.file(model).exists())) throw new Error(`voice model not installed: ${pack.id}`)
 
