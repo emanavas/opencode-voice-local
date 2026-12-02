@@ -10,6 +10,8 @@ export type ServerOptions = {
   cors?: string
   whisperBin?: string
   piperBin?: string
+  hexBin?: string
+  sttEngine?: "whisper" | "hex"
   port?: number
 }
 
@@ -31,6 +33,8 @@ export function createServer(options: ServerOptions) {
     catalog: options.catalog,
     whisperBin: options.whisperBin,
     piperBin: options.piperBin,
+    hexBin: options.hexBin,
+    sttEngine: options.sttEngine,
   })
 
   return Bun.serve({
@@ -54,7 +58,12 @@ export function createServer(options: ServerOptions) {
           {
             ok: true,
             backend: resolveBackend(backendOptions()),
-            stt: (options.whisperBin ?? Bun.which("whisper-cli") ?? Bun.which("main")) ? "whisper" : "echo",
+            stt:
+              (options.sttEngine ?? "whisper") === "hex" && (options.hexBin ?? Bun.which("hex"))
+                ? "hex"
+                : (options.whisperBin ?? Bun.which("whisper-cli") ?? Bun.which("main"))
+                  ? "whisper"
+                  : "echo",
             tts: (options.piperBin ?? Bun.which("piper")) ? "piper" : "echo",
             installed: (await installedPacks(options.dataDir)).length,
             total: options.catalog.packs.length,

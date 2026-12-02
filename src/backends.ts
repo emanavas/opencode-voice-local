@@ -13,6 +13,8 @@ export type BackendOptions = {
   catalog: Catalog
   whisperBin?: string
   piperBin?: string
+  hexBin?: string
+  sttEngine?: "whisper" | "hex"
 }
 
 export function resolveBackend(options: BackendOptions): "command" | "echo" {
@@ -30,6 +32,18 @@ export async function transcribe(
   options: BackendOptions,
   input: { audio: Uint8Array; lang: string },
 ): Promise<string> {
+  const hex = options.hexBin ?? Bun.which("hex")
+  if ((options.sttEngine ?? "whisper") === "hex" && hex) {
+    const file = join(tmpdir(), `voice-${crypto.randomUUID()}.wav`)
+    await Bun.write(file, input.audio)
+    const process = Bun.spawn([hex, "model", "transcribe", file], { stdout: "pipe", stderr: "pipe" })
+    const output = await new Response(process.stdout).text()
+    const code = await process.exited
+    await rm(file, { force: true })
+    if (code !== 0) throw new Error(`hex transcribe exited with ${code}`)
+    return output.trim()
+  }
+
   const bin = options.whisperBin ?? Bun.which("whisper-cli") ?? Bun.which("main")
   if (!bin) return `transcripción de prueba (${input.audio.byteLength} bytes)`
 

@@ -59,6 +59,17 @@ Speech-to-text packs: `stt-whisper-turbo` (574 MB), `stt-whisper-small` (190 MB)
 
 Each pack carries its license and a link to the upstream model card.
 
+## Hex backend
+
+Hex (MIT, by Anomaly) can transcribe headlessly on the server. Install it, download a model, then point the worker at its binary:
+
+```bash
+hex model install
+VOICE_STT_ENGINE=hex HEX_BIN=$HOME/.local/bin/hex bun start
+```
+
+It is slower than whisper.cpp but more accurate on Spanish in our tests (8 s audio: 5.0 s vs 1.4 s). Default stays `whisper`.
+
 ## Streaming dictation
 
 `stream/vosk_server.py` serves WebSocket dictation on port 49378: Vosk emits partial text while you speak, and on `{"type":"stop"}` the buffered PCM goes to the worker for a Whisper final pass.

@@ -16,6 +16,8 @@ const server = createServer({
   cors: process.env.VOICE_CORS,
   whisperBin: process.env.WHISPER_BIN,
   piperBin: process.env.PIPER_BIN,
+  hexBin: process.env.HEX_BIN,
+  sttEngine: (process.env.VOICE_STT_ENGINE as "whisper" | "hex" | undefined) ?? "whisper",
 })
 
 console.log(`opencode-voice-local listening on http://127.0.0.1:${server.port}`)
