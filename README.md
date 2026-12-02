@@ -1,0 +1,82 @@
+# opencode-voice-local
+
+Local speech worker for OpenCode. It serves Whisper transcription and Piper speech, and installs language packs on demand, so the OpenCode web and desktop clients share one voice configuration without cloud keys.
+
+## Topology
+
+```text
+OpenCode client (web/desktop)
+        │  HTTP
+        ▼
+OpenCode server ── voice settings ──► worker :49376
+                                        ├─ /transcribe  (WAV in, text out)
+                                        ├─ /speak       (text in, WAV out)
+                                        └─ /packs       (catalog + install)
+                                              │
+                                              ▼
+                                   packs/ (Whisper, Piper)
+```
+
+## Quick start
+
+```bash
+bun install
+bun run catalog            # regenerate catalog.json from Hugging Face metadata
+VOICE_PORT=49376 VOICE_BACKEND=echo bun start
+```
+
+Endpoints:
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/health` | status, resolved backend, installed count |
+| GET | `/packs` | catalog with size, license, installed and progress |
+| POST | `/packs/install` | `{ "id": "tts-es-ES" }`; downloads, verifies SHA-256, installs |
+| DELETE | `/packs/{id}` | removes an installed pack |
+| POST | `/transcribe?lang=es-ES` | raw audio body, returns `{ text }` |
+| POST | `/speak` | `{ "text": "...", "lang": "es-ES" }`, returns `audio/wav` |
+
+Set `VOICE_TOKEN` to require a bearer token, and `VOICE_CORS` to restrict the origin.
+
+## Language packs
+
+`catalog.json` is generated from real Hugging Face metadata: the LFS oid is the SHA-256, and sidecar files are downloaded and hashed. Every install verifies size and SHA-256 before the atomic rename.
+
+| Locale | Voice |
+| --- | --- |
+| en-US | Piper amy medium |
+| es-ES | Piper davefx medium |
+| zh-CN | Piper chaowen medium |
+| hi-IN | Piper pratham medium |
+| fr-FR | Piper mls medium |
+| ar-SA | Piper clartts medium |
+| pt-BR | Piper cadu medium |
+| ru-RU | Piper denis medium |
+| de-DE | Piper kerstin medium |
+| ja-JP | Piper hi_fi_captain medium |
+
+Speech-to-text packs: `stt-whisper-turbo` (574 MB), `stt-whisper-small` (190 MB), `stt-whisper-base` (59 MB).
+
+Each pack carries its license and a link to the upstream model card.
+
+## Backends
+
+- `echo`: development backend, returns a test transcript and a silent WAV. Used by the tests.
+- `auto`: uses `whisper-cli` and `piper` when both are on `PATH` and the packs are installed; otherwise falls back to `echo`.
+- `command`: requires both binaries and fails loudly otherwise.
+
+```bash
+VOICE_BACKEND=command WHISPER_BIN=/usr/local/bin/whisper-cli PIPER_BIN=/usr/local/bin/piper bun start
+```
+
+## Tests
+
+```bash
+bun test
+```
+
+Covers catalog validation, download + SHA-256 verification, tamper rejection, and the HTTP endpoints.
+
+## License
+
+MIT.

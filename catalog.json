@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-02T11:27:05.585Z",
+  "packs": [
+    {
+      "id": "stt-whisper-turbo",
+      "kind": "stt",
+      "engine": "whisper",
+      "language": "multi",
+      "name": "Whisper large-v3-turbo",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "files": [
+        {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin",
+          "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+          "size": 574041195
+        }
+      ]
+    },
+    {
+      "id": "stt-whisper-small",
+      "kind": "stt",
+      "engine": "whisper",
+      "language": "multi",
+      "name": "Whisper small",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "files": [
+        {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin",
+          "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+          "size": 190085487
+        }
+      ]
+    },
+    {
+      "id": "stt-whisper-base",
+      "kind": "stt",
+      "engine": "whisper",
+      "language": "multi",
+      "name": "Whisper base",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "files": [
+        {
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin",
+          "sha256": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+          "size": 59707625
+        }
+      ]
+    },
+    {
+      "id": "tts-en-US",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "en-US",
+      "name": "English (US)",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/amy/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx",
+          "sha256": "cf9ccdec59f05adee47173f6fb4d89e8b0c5f30c178748d2572fe4efd1d2724c",
+          "size": 63221984
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx.json",
+          "sha256": "27490c2197e3e7b566b051fc0b1dae21200e72b44c209731419effdbbe0789e5",
+          "size": 6289
+        }
+      ]
+    },
+    {
+      "id": "tts-es-ES",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "es-ES",
+      "name": "Español (España)",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
+          "sha256": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07",
+          "size": 63221984
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json",
+          "sha256": "7d82d069eccca0f87963bd23c33166fe1ef6d24a6b231543931bfe692397f256",
+          "size": 6175
+        }
+      ]
+    },
+    {
+      "id": "tts-zh-CN",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "zh-CN",
+      "name": "中文",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN/chaowen/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx",
+          "sha256": "83a5268616ad0aa2d3e2b67158824b5e23b24e0973473ce28859c059457b824e",
+          "size": 63221984
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx.json",
+          "sha256": "48477042ba5f07dc1f10ac535a25f21bb6a0f9c40581d2f6d0ce5f51a1d347a6",
+          "size": 4360
+        }
+      ]
+    },
+    {
+      "id": "tts-hi-IN",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "hi-IN",
+      "name": "हिन्दी",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/hi/hi_IN/pratham/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/pratham/medium/hi_IN-pratham-medium.onnx",
+          "sha256": "169964b0871667f6793416d4b35e97357a68ba1ad01df8580c28048989ee7693",
+          "size": 63516050
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/pratham/medium/hi_IN-pratham-medium.onnx.json",
+          "sha256": "b68edd2cd7950dd436314013b7cd12e9699e5a3f6fe5af5af94294cf6aa7b9fd",
+          "size": 4970
+        }
+      ]
+    },
+    {
+      "id": "tts-fr-FR",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "fr-FR",
+      "name": "Français",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/mls/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/mls/medium/fr_FR-mls-medium.onnx",
+          "sha256": "0ed223f78466917f2bae05ee90096ce69ab1fdeb251f55590d0e7422d234e162",
+          "size": 76733750
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/mls/medium/fr_FR-mls-medium.onnx.json",
+          "sha256": "252b0b0a6e4cc4949e23eccb956f9c779986c32f934f2f7e2191e5fdc2edca61",
+          "size": 7036
+        }
+      ]
+    },
+    {
+      "id": "tts-ar-SA",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "ar-SA",
+      "name": "العربية",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/ar/ar_JO/clartts/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx",
+          "sha256": "51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09",
+          "size": 63221984
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx.json",
+          "sha256": "45a33261eefcb92547bda8a2dd3b3071dc3be1b55a9bdaed266a0dd2deb189bd",
+          "size": 6064
+        }
+      ]
+    },
+    {
+      "id": "tts-pt-BR",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "pt-BR",
+      "name": "Português (Brasil)",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/cadu/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx",
+          "sha256": "d5a662e3f606d5a49dd29ba9ce90c304ae45dd9543f8b0c773bcb0de282499de",
+          "size": 63221984
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/cadu/medium/pt_BR-cadu-medium.onnx.json",
+          "sha256": "28c27ae86debf5e304176c5be533bbb3a483e456f42272eeb7dbfede48dae741",
+          "size": 6256
+        }
+      ]
+    },
+    {
+      "id": "tts-ru-RU",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "ru-RU",
+      "name": "Русский",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx",
+          "sha256": "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841",
+          "size": 63221984
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx.json",
+          "sha256": "5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb",
+          "size": 6196
+        }
+      ]
+    },
+    {
+      "id": "tts-de-DE",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "de-DE",
+      "name": "Deutsch",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/kerstin/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx",
+          "sha256": "c56d70475fb99248a20e60dafbcd107475e60d7e01deec18ba65201d288d015d",
+          "size": 63221984
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/kerstin/medium/de_DE-kerstin-medium.onnx.json",
+          "sha256": "cf620f4fa16400f7e49d16b08fda3979d50f12d245870c0657e3b2e7ebf05081",
+          "size": 6390
+        }
+      ]
+    },
+    {
+      "id": "tts-ja-JP",
+      "kind": "tts",
+      "engine": "piper",
+      "language": "ja-JP",
+      "name": "日本語",
+      "license": "See Piper voice model card",
+      "licenseUrl": "https://huggingface.co/rhasspy/piper-voices/tree/main/ja/ja_JP/hi_fi_captain/medium",
+      "files": [
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/ja/ja_JP/hi_fi_captain/medium/ja_JP-hi_fi_captain-medium.onnx",
+          "sha256": "03353b7ccece261223ad74de482eb7fcc7477214eae481e4202350529082258c",
+          "size": 76753841
+        },
+        {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/ja/ja_JP/hi_fi_captain/medium/ja_JP-hi_fi_captain-medium.onnx.json",
+          "sha256": "e798dc33c968722517210bf9001330db7a0bf662dc55f68732663d1e46b3e3cb",
+          "size": 6057
+        }
+      ]
+    }
+  ]
+}
